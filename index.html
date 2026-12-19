@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.Sha - Arab Learning</title>
+<meta name="theme-color" content="#0f9d58">
+<!-- ايقونة M.Sha الجديدة -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f9d58'/%3E%3Ctext x='50' y='62' font-size='42' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3EM.Sha%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f9d58'/%3E%3Ctext x='50' y='62' font-size='42' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3EM.Sha%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial}
+body{margin:0;background:#FFF7E6;color:#222}
+header{background:linear-gradient(135deg,#0f9d58,#0d47a1,#6a11cb);color:#fff;padding:30px 16px 20px;text-align:center;position:relative;overflow:hidden}
+.logo{width:110px;height:110px;background:#fff;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#0f9d58;margin:0 auto 10px;box-shadow:0 10px 25px rgba(0,0,0,.3);border:4px solid #FFD700}
+header h1{margin:0;font-size:38px}
+header h2{margin:5px 0;font-size:20px;color:#FFE082}
+.badges{margin:12px 0}
+.badges span{background:#fff;color:#333;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin:3px;display:inline-block}
+.credit{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:12px;max-width:520px;margin:14px auto 0;line-height:1.7}
+.credit b{font-size:17px}
+.nav{position:sticky;top:0;background:#fff;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:10px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.nav button{white-space:nowrap;width:auto;background:#f1f1f1;color:#333;padding:10px 16px;margin:0}
+.nav button.on{background:#0f9d58;color:#fff}
+.wrap{max-width:980px;margin:auto;padding:16px}
+.hero{background:#fff;border-radius:20px;padding:18px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.progress{background:#eee;height:14px;border-radius:20px;overflow:hidden;margin:10px 0}
+#bar{height:100%;width:0%;background:linear-gradient(90deg,#0f9d58,#FFD700);transition:.5s}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.card{background:#fff;border-radius:20px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08);cursor:pointer;border:3px solid transparent}
+.card:hover{transform:translateY(-4px);border-color:#0f9d58}
+.card .emoji{font-size:42px}
+.card b{font-size:20px;display:block;margin:6px 0}
+.card span{color:#666;font-size:13px}
+.card .btn{margin-top:10px;background:#0f9d58}
+.lesson{background:#fff;border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 4px 15px rgba(0,0,0,.08);display:none}
+.lesson.show{display:block}
+.unit{background:#FFF3E0;border-radius:14px;padding:14px;margin:12px 0;border-right:6px solid #FF9800}
+.unit h4{margin:0 0 6px}
+.wordRow{display:flex;justify-content:space-between;background:#E8F5E9;padding:12px;border-radius:12px;margin:7px 0}
+.opt{background:#f1f1f1;padding:13px;border-radius:13px;margin:8px 0;cursor:pointer;font-size:16px}
+.opt:hover{background:#FFE082}
+.opt.correct{background:#C8E6C9}
+button{background:#6a11cb;color:#fff;border:0;padding:13px 18px;border-radius:13px;font-size:16px;cursor:pointer;width:100%;margin-top:10px;font-weight:bold}
+button.green{background:#0f9d58}
+button.gold{background:#FF8F00}
+button.white{background:#fff;color:#333;border:2px solid #ddd}
+.flash{font-size:38px;text-align:center;background:linear-gradient(135deg,#E3F2FD,#FFF3E0);padding:28px;border-radius:18px;margin:12px 0}
+#score{font-size:22px;font-weight:900}
+footer{background:#111;color:#fff;text-align:center;padding:22px;line-height:1.9;margin-top:20px}
+footer b{color:#FFD700}
+@media(max-width:700px){.grades{grid-template-columns:1fr 1fr}header h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">M.Sha</div>
+<h1>M.Sha</h1>
+<h2>Arab Learning • تعلّم العربية بمتعة</h2>
+<p>منهاج اللغة العربية - الأراضي الفلسطينية | من الصف الخامس حتى العاشر 🇵🇸</p>
+<div class="badges"><span>📚 6 صفوف</span><span>📖 36 درس</span><span>🎮 ألعاب</span><span>🏆 نقاط</span><span>⭐ بطاقات</span></div>
+<div class="credit">
+<b>💡 أفكار وإعداد المعلم - محمد شحاتيت</b><br>
+<span>💻 برمجة وتنسيق: إياد الشحاتيت</span>
+</div>
+</header>
+<div class="nav">
+<button class="on" onclick="showTab('home',this)">🏠 الرئيسية</button>
+<button onclick="showTab('gradesTab',this)">📚 الصفوف</button>
+<button onclick="showTab('flashTab',this)">🃏 بطاقات</button>
+<button onclick="showTab('gameTab',this)">🎮 اللعبة</button>
+<button onclick="showTab('quizTab',this)">🏆 التحدي</button>
+</div>
+<div class="wrap">
+<div id="home">
+<div class="hero">
+<h3>أهلاً فيك في رحلة العربية يا بطل! 🚀</h3>
+<p>اختر صفك، اقرأ الدرس، العب، اجمع نقاط، واصعد بالمراتب!</p>
+<div>تقدمك: <b id="pct">0%</b></div>
+<div class="progress"><div id="bar"></div></div>
+<p>🏅 رتبتك: <b id="rank">مبتدئ 🌟</b> | 🔥 نقاطك: <b id="pointsTop">0</b></p>
+<button class="green" onclick="showTab('gradesTab',document.querySelectorAll('.nav button')[1])">ابدأ التعلم الآن 📚</button>
+</div>
+<div class="grades" id="gradesHome"></div>
+<div class="hero" style="margin-top:16px">
+<h3>🎯 تحدي اليوم</h3>
+<p>ما إعراب كلمة <b>المعلمُ</b> في جملة: شرحَ المعلمُ الدرسَ؟</p>
+<div class="opt" onclick="checkDaily(this,1)">فاعل مرفوع ✅</div>
+<div class="opt" onclick="checkDaily(this,0)">مفعول به ❌</div>
+<div class="opt" onclick="checkDaily(this,0)">خبر ❌</div>
+<p id="dailyRes"></p>
+</div>
+</div>
+<div id="gradesTab" class="lesson"><h2>📚 اختر صفك</h2><div class="grades" id="gradesAll"></div><div id="lessonArea"></div></div>
+<div id="flashTab" class="lesson"><h2>🃏 بطاقات الكلمات</h2><p>اكبس على البطاقة لتشوف المعنى</p><div class="flash" id="flashCard" onclick="flip()">مدرسة<br><small>اكبس لتشوف المعنى</small></div><button class="gold" onclick="nextFlash()">بطاقة جديدة ➡️</button><p style="text-align:center">اختر الصف: <select id="flashGrade" onchange="nextFlash()"><option value="5">خامس</option><option value="6">سادس</option><option value="7">سابع</option><option value="8">ثامن</option><option value="9">تاسع</option><option value="10">عاشر</option></select></p></div>
+<div id="gameTab" class="lesson"><h2>🎮 لعبة الكلمات السريعة</h2><div id="gameBox"><p id="q">اضغط ابدأ</p><div id="opts"></div><p id="score">النقاط: 0</p><button class="green" onclick="startGame()">ابدأ 🔥</button></div></div>
+<div id="quizTab" class="lesson"><h2>🏆 تحدي الأبطال - 5 أسئلة</h2><p id="quizQ"></p><div id="quizOpts"></div><p id="quizRes"></p><button class="green" onclick="startQuiz()">ابدأ التحدي</button></div>
+</div>
+<footer><b>M.Sha - Arab Learning</b><br>أفكار وإعداد المعلم - محمد شحاتيت<br>برمجة وتنسيق: إياد الشحاتيت<br>منهاج اللغة العربية - فلسطين 🇵🇸 | صُنع بحب ❤️</footer>
+<script>
+let points=parseInt(localStorage.getItem('msha_points')||0);
+function updatePoints(){document.getElementById('pointsTop').innerText=points;let p=Math.min(100,points);document.getElementById('bar').style.width=p+'%';document.getElementById('pct').innerText=p+'%';document.getElementById('rank').innerText=points<50?'مبتدئ 🌟':points<150?'نجم صاعد ⭐':points<300?'بطل اللغة 🏆':'أسطورة العربية 👑';localStorage.setItem('msha_points',points);}
+updatePoints();
+function showTab(id,btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');document.getElementById('home').style.display=id==='home'?'block':'none';['gradesTab','flashTab','gameTab','quizTab'].forEach(x=>{document.getElementById(x).classList.toggle('show',x===id);if(x===id)document.getElementById(x).scrollIntoView({behavior:'smooth'});});}
+const data={
+5:{emoji:"🌱",title:"الصف الخامس",desc:"الجملة الاسمية والفعلية",units:[{t:"الوحدة 1: الجملة الاسمية",c:"الجملة الاسمية تبدأ باسم. مثال: القدسُ عاصمةُ فلسطين. المبتدأ: القدسُ، الخبر: عاصمةُ."},{t:"الوحدة 2: المفرد والجمع والمثنى",c:"مفرد: كتاب، مثنى: كتابان، جمع: كتب. زيتونة - زيتونتان - زيتون."},{t:"الوحدة 3: الفعل الماضي والمضارع",c:"ماضي: زرعَ الفلاحُ الأرضَ. مضارع: يزرعُ الفلاحُ الأرضَ."}],words:[["مدرسة","school"],["زيتونة","olive tree"],["كتاب","book"],["قلم","pen"],["وطن","homeland"],["شمس","sun"]]},
+6:{emoji:"🌿",title:"الصف السادس",desc:"الفاعل والمفعول به",units:[{t:"الوحدة 1: الفاعل",c:"الفاعل من فعل الفعل، مرفوع. مثال: كتبَ الطالبُ الدرسَ."},{t:"الوحدة 2: المفعول به",c:"المفعول به منصوب. مثال: قرأَ أحمدُ الكتابَ."},{t:"الوحدة 3: الجار والمجرور",c:"مثال: ذهبَ الطالبُ إلى المدرسةِ."}],words:[["قرأ","read"],["ذهب","went"],["زرع","planted"],["سمع","heard"],["رسم","drew"],["حفظ","memorized"]]},
+7:{emoji:"🌳",title:"الصف السابع",desc:"النعت والحال والضمائر",units:[{t:"الوحدة 1: النعت",c:"النعت يصف الاسم. مثال: جاءَ الولدُ الذكيُّ."},{t:"الوحدة 2: الحال",c:"الحال يبين هيئة صاحبه، منصوب. مثال: جاءَ الطالبُ مسرعاً."},{t:"الوحدة 3: الضمائر",c:"أنا، نحن، أنتَ، أنتِ، هو، هي."}],words:[["ذكي","smart"],["سريع","fast"],["جميل","beautiful"],["قوي","strong"],["شجاع","brave"],["لطيف","kind"]]},
+8:{emoji:"🌟",title:"الصف الثامن",desc:"كان وأخواتها وإن وأخواتها",units:[{t:"الوحدة 1: كان وأخواتها",c:"كانَ الجوُّ جميلاً. كان ترفع المبتدأ وتنصب الخبر."},{t:"الوحدة 2: إن وأخواتها",c:"إنَّ العلمَ نورٌ. إن تنصب المبتدأ وترفع الخبر."},{t:"الوحدة 3: المفعول المطلق",c:"مثال: قرأَ الطالبُ قراءةً جميلةً."}],words:[["علم","knowledge"],["نور","light"],["حلم","dream"],["نجاح","success"],["أمل","hope"],["صبر","patience"]]},
+9:{emoji:"🔥",title:"الصف التاسع",desc:"البدل والتوكيد والبلاغة",units:[{t:"الوحدة 1: البدل",c:"مثال: قرأتُ الكتابَ كتابَ النحوِ."},{t:"الوحدة 2: التوكيد",c:"جاءَ جاءَ الطالبُ. جاءَ الطالبُ نفسُهُ."},{t:"الوحدة 3: التشبيه والاستعارة",c:"تشبيه: الطالبُ كالأسدِ في الشجاعة."}],words:[["شجاعة","courage"],["عدل","justice"],["صدق","honesty"],["وفاء","loyalty"],["حرية","freedom"],["كرامة","dignity"]]},
+10:{emoji:"👑",title:"الصف العاشر",desc:"الإعراب والتحليل الأدبي",units:[{t:"الوحدة 1: الإعراب الكامل",c:"1- حدد نوع الجملة 2- حدد أركانها 3- حدد العلامة الإعرابية."},{t:"الوحدة 2: الصور البلاغية",c:"تشبيه، استعارة، كناية."},{t:"الوحدة 3: تحليل النص",c:"اقرأ النص 3 مرات. حدد الفكرة الرئيسية."}],words:[["تحليل","analysis"],["فكرة","idea"],["نص","text"],["أسلوب","style"],["بلاغة","rhetoric"],["أدب","literature"]]}
+};
+function renderGrades(){let h1='',h2='';for(let g in data){let d=data[g];let card='<div class="card" onclick="openGrade('+g+')"><div class="emoji">'+d.emoji+'</div><b>'+d.title+'</b><span>'+d.desc+'</span><button class="btn">افتح الدروس 📖</button></div>';h1+=card;h2+=card;}document.getElementById('gradesHome').innerHTML=h1;document.getElementById('gradesAll').innerHTML=h2;}
+renderGrades();
+function openGrade(g){showTab('gradesTab',document.querySelectorAll('.nav button')[1]);let D=data[g];let h='<div class="lesson show"><h2>'+D.emoji+' '+D.title+' - منهاج فلسطين</h2><p>'+D.desc+'</p>';D.units.forEach(u=>{h+='<div class="unit"><h4>'+u.t+'</h4><p>'+u.c+'</p><button class="white" onclick="points+=5;updatePoints();alert(\'أحسنت! +5 نقاط 🎉\')">أنهيت هاد الدرس ✅ +5</button></div>'});h+='<h3>📝 كلمات مهمة</h3>';D.words.forEach(w=>{h+='<div class="wordRow"><b>'+w[0]+'</b><span>'+w[1]+'</span></div>'});h+='<button onclick="document.getElementById(\'lessonArea\').innerHTML=\'\'">إغلاق</button></div>';document.getElementById('lessonArea').innerHTML=h;document.getElementById('lessonArea').scrollIntoView({behavior:'smooth'});}
+let flashIdx=0, flipped=false, curWord=null;
+function nextFlash(){let g=document.getElementById('flashGrade').value;let words=data[g].words;flashIdx=(flashIdx+1)%words.length;curWord=words[flashIdx];flipped=false;document.getElementById('flashCard').innerHTML=curWord[0]+'<br><small>اكبس لتشوف المعنى</small>';}
+function flip(){if(!curWord)nextFlash();document.getElementById('flashCard').innerHTML=flipped?curWord[0]+'<br><small>اكبس لتشوف المعنى</small>':curWord[0]+' = '+curWord[1]+'<br><small>أحسنت! 🎉</small>';flipped=!flipped;if(flipped){points+=2;updatePoints();}}
+nextFlash();
+let score=0,cur=null;const all=[];for(let g in data)data[g].words.forEach(w=>all.push(w));
+function startGame(){let q=all[Math.floor(Math.random()*all.length)];cur=q;let o=[q[1]];while(o.length<3){let r=all[Math.floor(Math.random()*all.length)][1];if(!o.includes(r))o.push(r);}o.sort(()=>Math.random()-.5);document.getElementById('q').innerHTML='ما معنى كلمة: <b style="font-size:26px">'+q[0]+'</b> ؟';document.getElementById('opts').innerHTML=o.map(x=>'<div class="opt" onclick="checkGame(\''+x+'\')">'+x+'</div>').join('');}
+function checkGame(a){if(a===cur[1]){score+=10;points+=10;updatePoints();alert('صح! +10 🎉')}else{alert('غلط، الصح: '+cur[1])}document.getElementById('score').innerText='النقاط: '+score;startGame();}
+function checkDaily(el,ok){if(ok){el.classList.add('correct');document.getElementById('dailyRes').innerText='صح! أحسنت يا بطل 🎉 +10 نقاط';points+=10;updatePoints();}else{document.getElementById('dailyRes').innerText='حاول مرة ثانية، انت قدها 💪'}}
+let quizIdx=0,quizScore=0;const quiz=[{q:"ما إعراب كلمة الطالبُ في: نجحَ الطالبُ؟",o:["فاعل مرفوع","مفعول به","خبر"],a:0},{q:"ما جمع كلمة كتاب؟",o:["كتابان","كتب","كتابات"],a:1},{q:"كانَ الجوُّ جميلاً، ما إعراب جميلاً؟",o:["خبر كان منصوب","فاعل","مبتدأ"],a:0},{q:"ما ضد كلمة شجاع؟",o:["قوي","جبان","سريع"],a:1},{q:"ما معنى كلمة وطن؟",o:["مدرسة","homeland","كتاب"],a:1}];
+function startQuiz(){quizIdx=0;quizScore=0;showQuiz();}
+function showQuiz(){if(quizIdx>=quiz.length){document.getElementById('quizQ').innerHTML='خلصت! نتيجتك: '+quizScore+' / 5';document.getElementById('quizOpts').innerHTML='';document.getElementById('quizRes').innerText=quizScore>=4?'ممتاز! انت أسطورة 👑':'حاول مرة ثانية، انت قدها 💪';points+=quizScore*5;updatePoints();return;}let q=quiz[quizIdx];document.getElementById('quizQ').innerHTML='سؤال '+(quizIdx+1)+'/5: '+q.q;document.getElementById('quizOpts').innerHTML=q.o.map((x,i)=>'<div class="opt" onclick="ansQuiz('+i+')">'+x+'</div>').join('');}
+function ansQuiz(i){if(i===quiz[quizIdx].a){quizScore++;document.getElementById('quizRes').innerText='صح! 🎉'}else{document.getElementById('quizRes').innerText='غلط، حاول باللي بعده 💪'}quizIdx++;setTimeout(showQuiz,600);}
+</script>
+</body>
+</html>
